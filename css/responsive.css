@@ -1,0 +1,36 @@
+@media (max-width: 640px) {
+  .game-board {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-xs);
+  }
+
+  .stats-bar {
+    gap: var(--spacing-xs);
+  }
+
+  .stat-item {
+    min-width: 80px;
+    padding: var(--spacing-xs);
+  }
+
+  .stat-value {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-back {
+    font-size: 0.6rem;
+    padding: 2px;
+  }
+
+  .card-front::after {
+    font-size: 1.2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .game-board {
+    gap: var(--spacing-md);
+  }
+}

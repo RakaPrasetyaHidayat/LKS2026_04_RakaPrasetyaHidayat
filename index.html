@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Majalengka Memory Match | Permainan Wisata</title>
+    <meta name="description"
+        content="Uji ingatan Anda dengan Majalengka Memory Match. Temukan pasangan objek wisata ikonik di Majalengka dalam berbagai tingkat kesulitan!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <div class="container">
+        <main class="app-wrapper">
+            <header class="header">
+                <h1>Majalengka Memory Match</h1>
+                <p>Temukan pasangan wisata ikonik Kota Angin</p>
+            </header>
+
+            <section id="landing-section" class="landing-section">
+                <div class="difficulty-options">
+                    <p class="instruction">Uji ingatan Anda dengan mencocokkan pasangan kartu wisata Majalengka.</p>
+                    <div class="difficulty-selector">
+                        <button class="btn-difficulty active" data-difficulty="easy">
+                            <span class="diff-title">Easy</span>
+                            <span class="diff-meta">4x4 • 60s</span>
+                        </button>
+                        <button class="btn-difficulty" data-difficulty="medium">
+                            <span class="diff-title">Medium</span>
+                            <span class="diff-meta">5x4 • 90s</span>
+                        </button>
+                        <button class="btn-difficulty" data-difficulty="hard">
+                            <span class="diff-title">Hard</span>
+                            <span class="diff-meta">6x6 • 120s</span>
+                        </button>
+                    </div>
+                </div>
+                <button id="start-game-btn" class="btn btn-full">Mulai Bermain</button>
+            </section>
+
+            <section id="game-section" class="game-section" style="display: none;">
+                <div class="game-actions" style="margin-bottom: 1rem; text-align: center;">
+                    <button id="btn-back-menu" class="btn btn-danger"
+                        style="font-size: 0.8rem; padding: 0.5rem 1rem;">Kembali</button>
+                </div>
+                <section class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-label">Waktu</span>
+                        <span id="timer" class="stat-value">60</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Skor</span>
+                        <span id="score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Pasangan</span>
+                        <span id="matched-pairs" class="stat-value">0/8</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Terbaik</span>
+                        <span id="high-score" class="stat-value">0</span>
+                    </div>
+                </section>
+
+                <section id="stats-panel" class="stats-panel">
+                    <div class="stat-pill">Accuracy: <span id="stat-accuracy">0%</span></div>
+                    <div class="stat-pill">Moves: <span id="stat-moves">0</span></div>
+                    <div class="stat-pill">Misses: <span id="stat-misses">0</span></div>
+                </section>
+
+                <section class="game-board-container">
+                    <div id="combo-container" class="combo-container"></div>
+                    <div id="game-board" class="game-board"></div>
+                </section>
+
+            </section>
+
+            <footer class="footer">
+                <p>&copy; 2026 Majalengka Memory Match. Develop By Tunakarya ID</p>
+            </footer>
+        </main>
+    </div>
+
+    <div id="result-modal" class="modal-overlay">
+        <div class="modal result-modal-content">
+            <h2 id="result-title">Permainan Selesai!</h2>
+            <div id="performance-rating" class="performance-rating"></div>
+            <p id="result-message">Skor Anda: 0</p>
+            <div class="final-stats">
+                <div class="final-stat-item">
+                    <span class="final-stat-label">Accuracy</span>
+                    <span id="final-accuracy" class="final-stat-value">0%</span>
+                </div>
+                <div class="final-stat-item">
+                    <span class="final-stat-label">Moves</span>
+                    <span id="final-moves" class="final-stat-value">0</span>
+                </div>
+                <div class="final-stat-item">
+                    <span class="final-stat-label">Combo Terbesar</span>
+                    <span id="final-combo" class="final-stat-value">0</span>
+                </div>
+            </div>
+            <button id="restart-game-btn" class="btn">Kembali</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
