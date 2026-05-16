@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --animate-gradient-x: gradient-x 15s ease infinite;
+    --animate-float: float 6s ease-in-out infinite;
+
+    @keyframes gradient-x {
+        0%, 100% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+}
+
+@layer utilities {
+    .glass-panel {
+        @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-xl;
+    }
+    .glass-sidebar {
+        @apply bg-white/60 backdrop-blur-lg border-r border-white/30 shadow-2xl;
+    }
+    .glass-nav {
+        @apply bg-white/60 backdrop-blur-md border-b border-white/30 sticky top-0 z-50;
+    }
+    .animate-bg {
+        background-size: 200% 200%;
+        @apply animate-gradient-x;
+    }
+    .hover-lift {
+        @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+    }
+}
