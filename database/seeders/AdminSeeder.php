@@ -10,10 +10,20 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        Admin::create([
-            'name' => 'Admin Master',
+        // Ensure main admin exists (idempotent)
+        Admin::updateOrCreate([
             'email' => 'admin@example.com',
+        ], [
+            'name' => 'Admin Master',
             'password' => Hash::make('password'),
+        ]);
+
+        // Dev/test admin for quick testing
+        Admin::updateOrCreate([
+            'email' => 'devadmin@example.com',
+        ], [
+            'name' => 'Dev Admin',
+            'password' => Hash::make('Raka@123'),
         ]);
     }
 }

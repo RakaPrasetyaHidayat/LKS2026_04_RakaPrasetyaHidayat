@@ -74,29 +74,13 @@
 
                 <div class="border-t border-slate-200 pt-10">
                     <div class="flex flex-col sm:flex-row gap-4">
-                        <button onclick="askAIAbout()" class="flex-1 bg-primary text-white px-8 py-5 rounded-[1.5rem] font-bold hover:bg-blue-900 transition-all shadow-xl shadow-primary/20 flex items-center justify-center">
-                            <span>Tanya AI tentang Produk Ini</span>
-                        </button>
+                        <a href="/#katalog" class="flex-1 bg-primary text-white px-8 py-5 rounded-[1.5rem] font-bold hover:bg-blue-900 transition-all shadow-xl shadow-primary/20 flex items-center justify-center">
+                            <span>Lihat Produk Serupa</span>
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
-
-        <section id="ai-chat-section" class="hidden mt-20 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <div class="bg-white rounded-[3rem] p-10 border border-slate-100 shadow-xl">
-                <div class="flex items-center space-x-4 mb-8">
-                    <div class="w-12 h-12 bg-primary text-white rounded-2xl flex items-center justify-center font-bold">
-                        AI
-                    </div>
-                    <div>
-                        <h2 class="text-2xl font-black text-slate-900">Analisis Mendalam AI</h2>
-                        <p class="text-sm font-semibold text-slate-400">Diskusi cerdas mengenai keunggulan produk</p>
-                    </div>
-                </div>
-                <div id="ai-response" class="text-slate-600 leading-relaxed font-medium bg-slate-50 p-8 rounded-[2rem] border border-slate-50">
-                </div>
-            </div>
-        </section>
     </main>
 
     <footer class="bg-slate-900 text-slate-500 py-16 mt-20">
@@ -105,31 +89,5 @@
             <p class="text-slate-500 font-medium">&copy; 2026 Smart Umkm catalog digital portal. Seluruh hak cipta dilindungi.</p>
         </div>
     </footer>
-
-    <script>
-        async function askAIAbout() {
-            const btn = document.querySelector('button[onclick="askAIAbout()"]');
-            btn.innerHTML = '<span>Sedangkan Menganalisis...</span>';
-            btn.disabled = true;
-
-            try {
-                const response = await fetch('/ai-search', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
-                    body: JSON.stringify({ query: 'Beri saya ulasan positif dan keunggulan dari produk ' + '{{ $product->name }}' + ' yang dikategorikan sebagai ' + '{{ $product->category->name }}' })
-                });
-
-                const data = await response.json();
-                document.getElementById('ai-chat-section').classList.remove('hidden');
-                document.getElementById('ai-response').innerText = data.response;
-                document.getElementById('ai-chat-section').scrollIntoView({ behavior: 'smooth', block: 'end' });
-            } catch (err) {
-                alert('Informasi: Layanan sedang sibuk.');
-            } finally {
-                btn.innerHTML = '<span>Tanya AI tentang Produk Ini</span>';
-                btn.disabled = false;
-            }
-        }
-    </script>
 </body>
 </html>
