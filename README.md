@@ -39,54 +39,61 @@ Aplikasi fullstack server-side untuk katalog produk UMKM Majalengka, dibangun de
 - **API Resources** - Response standardization
 - **Laravel Sanctum** - Token-based API auth
 
-## 📦 Instalasi
+## 📦 Setup Singkat
 
-### Prerequisites
+### Prasyarat
 - PHP 8.3+
-- MySQL 8.0+
+- MySQL
 - Composer
-- Node.js & NPM
+- Node.js & npm
 
-### Setup Guide
-
+### Install & Jalankan
 ```bash
-# 1. Install dependencies
 composer install
 npm install
-
-# 2. Setup environment
 cp .env.example .env
 php artisan key:generate
+```
 
-# 3. Configure database in .env
+Edit file `.env` untuk koneksi database:
+```dotenv
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=smart_umkm_catalog
 DB_USERNAME=root
-DB_PASSWORD=
-
-# 4. Run migrations & seeding
-php artisan migrate:fresh --seed
-
-# 5. Link storage
-php artisan storage:link
-
-# 6. Build frontend assets
-npm run dev  # dev mode
-npm run build # production
-
-# 7. Start development server
-php artisan serve
+DB_PASSWORD=Raka@123
 ```
 
-Server akan running di `http://localhost:8000`
+Lalu jalankan:
+```bash
+php artisan migrate:fresh --seed
+php artisan storage:link
+npm run dev
+php artisan serve --host=0.0.0.0 --port=8000
+```
 
-## 🔐 Default Login
+Buka `http://localhost:8000`.
 
+### Default akun admin
 ```
 Email: admin@example.com
 Password: password
+```
+
+### Docker / Render
+Project sudah menyertakan `Dockerfile` dan `.dockerignore`.
+Pada Render, gunakan build command default dan pastikan service menjalankan `php artisan serve --host=0.0.0.0 --port=$PORT`.
+
+## 🔧 Catatan singkat
+- Pastikan `storage` tersambung dengan `php artisan storage:link`
+- Jika ingin ulang seed data, gunakan `php artisan migrate:fresh --seed`
+- Route admin pendek: `/admin` akan redirect ke dashboard admin
+
+## 🔐 Admin tambahan untuk testing
+```
+Email: devadmin@example.com
+Password: Raka@123
 ```
 
 ## 📁 Struktur Project
