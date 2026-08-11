@@ -10,7 +10,6 @@ class ProductRequest extends FormRequest
     {
         return true;
     }
-
     public function rules(): array
     {
         $product = $this->route('product');
