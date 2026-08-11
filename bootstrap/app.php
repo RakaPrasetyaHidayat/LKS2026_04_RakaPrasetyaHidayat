@@ -42,6 +42,5 @@ return Application::configure(basePath: dirname(__DIR__))
                     'message' => 'Terlalu banyak permintaan AI. Tunggu sejenak.',
                 ], 429);
             });
-        });
-    })
+        });})
     ->create();
