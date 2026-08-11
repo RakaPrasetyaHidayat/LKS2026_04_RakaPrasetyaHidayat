@@ -10,6 +10,7 @@ RUN apt-get update && apt-get install -y \
     libonig-dev \
     libxml2-dev \
     libicu-dev \
+    libpq-dev \
     curl \
     nodejs \
     npm \
@@ -17,7 +18,7 @@ RUN apt-get update && apt-get install -y \
 
 # PHP extensions
 RUN docker-php-ext-install \
-    pdo_mysql \
+    pdo_pgsql \
     mbstring \
     bcmath \
     exif \
@@ -25,9 +26,8 @@ RUN docker-php-ext-install \
     xml
 
 # Composer
-RUN curl -sS https://getcomposer.org/installer | \
-    php -- \
-    --install-dir=/usr/local/bin \
+RUN curl -sS https://getcomposer.org/installer | php \
+    -- --install-dir=/usr/local/bin \
     --filename=composer
 
 WORKDIR /var/www/html
@@ -51,10 +51,11 @@ RUN mkdir -p \
     storage/framework/sessions \
     storage/framework/views \
     storage/logs \
-    bootstrap/cache
+    bootstrap/cache \
+    /tmp/laravel/views
 
 # Set permissions
-RUN chmod -R 775 storage bootstrap/cache
+RUN chmod -R 775 storage bootstrap/cache /tmp/laravel
 
 # Create storage symlink
 RUN php artisan storage:link || true
