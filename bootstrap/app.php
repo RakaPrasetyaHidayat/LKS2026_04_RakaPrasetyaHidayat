@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // PERBAIKAN: Mempercayai Reverse Proxy Railway agar asset dimuat via HTTPS
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'admin_or_api' => \App\Http\Middleware\EnsureAdminOrSanctum::class,
         ]);

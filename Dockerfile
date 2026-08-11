@@ -32,20 +32,27 @@ RUN curl -sS https://getcomposer.org/installer | php \
 
 WORKDIR /var/www/html
 
-# Copy application
-COPY . .
-
-# Install PHP dependencies
+# Copy composer terlebih dahulu agar Docker bisa memanfaatkan Layer Caching
+COPY composer.json composer.lock ./
 RUN composer install \
     --no-dev \
     --optimize-autoloader \
     --no-interaction \
+    --no-scripts \
     --prefer-dist
 
-# Install frontend dependencies and build assets
-RUN npm install && npm run build
+# Copy package.json untuk install NPM terlebih dahulu
+COPY package.json package-lock.json* ./
+RUN npm install
 
-# Create Laravel runtime directories
+# Copy seluruh source code
+COPY . .
+
+# Jalankan npm build & composer scripts (seperti storage:link)
+RUN npm run build
+RUN composer run-script post-autoload-dump || true
+
+# Buat folder runtime & atur permission
 RUN mkdir -p \
     storage/framework/cache \
     storage/framework/sessions \
@@ -54,13 +61,9 @@ RUN mkdir -p \
     bootstrap/cache \
     /tmp/laravel/views
 
-# Set permissions
-RUN chmod -R 775 storage bootstrap/cache /tmp/laravel
-
-# Create storage symlink
-RUN php artisan storage:link || true
+RUN chmod -R 777 storage bootstrap/cache /tmp/laravel
 
 EXPOSE 8000
 
-# Start Laravel
-CMD ["sh", "-lc", "php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
+# Jalankan cache & serve saat container start
+CMD ["sh", "-c", "php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
